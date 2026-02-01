@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF智能识别工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PDF智能识别工具</h1>
+            <p class="subtitle">支持OCR文字识别、PDF转图片、表格识别等多种功能</p>
+        </header>
+
+        <!-- 上传区域 -->
+        <div class="upload-section">
+            <div id="dropZone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="drop-zone-text">拖拽PDF文件到这里</p>
+                    <p class="drop-zone-subtext">或</p>
+                    <label class="file-input-label">
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                        <span>选择文件</span>
+                    </label>
+                </div>
+            </div>
+            <div id="fileInfo" class="file-info hidden">
+                <span id="fileName" class="file-name"></span>
+                <button id="clearFile" class="clear-btn">×</button>
+            </div>
+        </div>
+
+        <!-- 功能选项卡 -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="preview">PDF预览</button>
+            <button class="tab-btn" data-tab="ocr">OCR识别</button>
+            <button class="tab-btn" data-tab="images">转图片</button>
+            <button class="tab-btn" data-tab="tables">表格识别</button>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content">
+            <!-- PDF预览 -->
+            <div id="preview" class="tab-content active">
+                <div class="toolbar">
+                    <button id="prevPage" class="tool-btn" disabled>上一页</button>
+                    <span id="pageInfo" class="page-info">第 0 / 0 页</span>
+                    <button id="nextPage" class="tool-btn" disabled>下一页</button>
+                    <select id="zoomLevel" class="zoom-select">
+                        <option value="0.5">50%</option>
+                        <option value="1" selected>100%</option>
+                        <option value="1.5">150%</option>
+                        <option value="2">200%</option>
+                    </select>
+                </div>
+                <div id="pdfViewer" class="pdf-viewer">
+                    <div class="placeholder">
+                        <p>请上传PDF文件</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OCR识别 -->
+            <div id="ocr" class="tab-content">
+                <div class="ocr-controls">
+                    <button id="startOCR" class="action-btn primary" disabled>开始识别</button>
+                    <select id="ocrLanguage" class="language-select">
+                        <option value="chi_sim+eng">中文简体 + 英文</option>
+                        <option value="chi_tra+eng">中文繁体 + 英文</option>
+                        <option value="eng">英文</option>
+                        <option value="jpn">日文</option>
+                        <option value="kor">韩文</option>
+                    </select>
+                </div>
+                <div id="ocrProgress" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="ocrProgressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="ocrStatus" class="progress-text">正在初始化...</p>
+                </div>
+                <div id="ocrResult" class="result-container">
+                    <div class="placeholder">
+                        <p>上传PDF并点击"开始识别"按钮</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 转图片 -->
+            <div id="images" class="tab-content">
+                <div class="image-controls">
+                    <button id="convertToImages" class="action-btn primary" disabled>开始转换</button>
+                    <label>
+                        <input type="range" id="imageQuality" min="1" max="3" value="2">
+                        <span>图片质量:</span>
+                        <span id="qualityValue">标准</span>
+                    </label>
+                </div>
+                <div id="imageProgress" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="imageProgressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="imageStatus" class="progress-text">正在转换...</p>
+                </div>
+                <div id="imageGallery" class="image-gallery">
+                    <div class="placeholder">
+                        <p>上传PDF并点击"开始转换"按钮</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 表格识别 -->
+            <div id="tables" class="tab-content">
+                <div class="table-controls">
+                    <button id="extractTables" class="action-btn primary" disabled>提取表格</button>
+                    <button id="exportExcel" class="action-btn secondary" disabled>导出Excel</button>
+                </div>
+                <div id="tableProgress" class="progress-container hidden">
+                    <div class="progress-bar">
+                        <div id="tableProgressBar" class="progress-fill"></div>
+                    </div>
+                    <p id="tableStatus" class="progress-text">正在分析表格...</p>
+                </div>
+                <div id="tableResults" class="table-results">
+                    <div class="placeholder">
+                        <p>上传PDF并点击"提取表格"按钮</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="table-extractor.js"></script>
+    <script src="simple-table-extractor.js"></script>
+    <script src="debug.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
