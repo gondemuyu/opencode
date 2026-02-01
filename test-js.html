@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        .pass { color: green; }
+        .fail { color: red; }
+        .log { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+        pre { white-space: pre-wrap; word-wrap: break-word; }
+    </style>
+</head>
+<body>
+    <h1>PDF识别工具 - JavaScript功能测试</h1>
+    <div id="testResults"></div>
+    <div id="errorLog" class="log"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="table-extractor.js"></script>
+    <script src="simple-table-extractor.js"></script>
+    <script src="debug.js"></script>
+    <script>
+        // 测试结果
+        let tests = [];
+        let errors = [];
+
+        function log(testName, passed, message) {
+            tests.push({ name: testName, passed: passed, message: message });
+            const resultDiv = document.getElementById('testResults');
+            const resultClass = passed ? 'pass' : 'fail';
+            resultDiv.innerHTML += `<div class="${resultClass}">[${passed ? 'PASS' : 'FAIL'}] ${testName}: ${message}</div>`;
+        }
+
+        function logError(category, message, details = "") {
+            errors.push({ category, message, details });
+            const logDiv = document.getElementById('errorLog');
+            logDiv.innerHTML += `<div>[ERROR] ${category}: ${message}<pre>${details}</pre></div>`;
+        }
+
+        // 等待所有库加载
+        window.addEventListener('load', function() {
+            setTimeout(runTests, 2000);
+        });
+
+        function runTests() {
+            log("库加载检查开始", true, "开始检查所有依赖");
+
+            // 测试1: PDF.js
+            log("PDF.js加载", typeof pdfjsLib !== 'undefined',
+                typeof pdfjsLib !== 'undefined' ? "已加载" : "未加载");
+
+            // 测试2: Tesseract.js
+            log("Tesseract.js加载", typeof Tesseract !== 'undefined',
+                typeof Tesseract !== 'undefined' ? "已加载" : "未加载");
+
+            // 测试3: XLSX
+            log("XLSX加载", typeof XLSX !== 'undefined',
+                typeof XLSX !== 'undefined' ? "已加载" : "未加载");
+
+            // 测试4: EnhancedTableExtractor
+            log("表格提取器加载", typeof EnhancedTableExtractor !== 'undefined',
+                typeof EnhancedTableExtractor !== 'undefined' ? "已加载" : "未加载");
+
+            // 测试5: 简单提取器
+            log("简单提取器加载", typeof extractSimpleTables !== 'undefined',
+                typeof extractSimpleTables !== 'undefined' ? "已加载" : "未加载");
+
+            // 测试6: PDF.js worker
+            try {
+                if (typeof pdfjsLib !== 'undefined') {
+                    log("PDF.js worker配置", true,
+                        pdfjsLib.GlobalWorkerOptions.workerSrc ? "已配置" : "未配置");
+                }
+            } catch (e) {
+                log("PDF.js worker配置", false, e.message);
+            }
+
+            // 测试7: 创建表格提取器实例
+            try {
+                if (typeof EnhancedTableExtractor !== 'undefined') {
+                    const extractor = new EnhancedTableExtractor();
+                    log("表格提取器实例创建", true, "成功创建实例");
+                }
+            } catch (e) {
+                log("表格提取器实例创建", false, e.message);
+            }
+
+            // 测试8: 检查函数存在
+            const requiredFunctions = [
+                'initEventListeners',
+                'handleDragOver',
+                'handleDragLeave',
+                'handleDrop',
+                'handleFileSelect',
+                'loadPDF',
+                'clearFile',
+                'renderPage',
+                'extractTables',
+                'renderTables',
+                'exportToExcel',
+                'startOCR',
+                'convertToImages'
+            ];
+
+            for (const funcName of requiredFunctions) {
+                const exists = typeof window[funcName] !== 'undefined';
+                log(`函数存在: ${funcName}`, exists, exists ? "已定义" : "未定义");
+            }
+
+            // 测试9: 检查DOM元素是否可访问
+            try {
+                const testHTML = `
+                    <div id="test-dropZone" class="drop-zone"></div>
+                    <div id="test-pdfViewer" class="pdf-viewer"></div>
+                `;
+                const div = document.createElement('div');
+                div.innerHTML = testHTML;
+
+                const dropZone = div.querySelector('#test-dropZone');
+                const pdfViewer = div.querySelector('#test-pdfViewer');
+
+                log("DOM元素查找（querySelector）", true,
+                    `找到 ${dropZone ? 'dropZone' : '未找到'}, ${pdfViewer ? 'pdfViewer' : '未找到'}`);
+            } catch (e) {
+                log("DOM元素查找", false, e.message);
+            }
+
+            // 测试10: 检查console.log
+            try {
+                console.log("测试console.log");
+                log("console.log功能", true, "工作正常");
+            } catch (e) {
+                log("console.log功能", false, e.message);
+            }
+
+            // 测试11: 检查async/await支持
+            try {
+                (async function() {
+                    await Promise.resolve("test");
+                    log("async/await支持", true, "工作正常");
+                })();
+            } catch (e) {
+                log("async/await支持", false, e.message);
+            }
+
+            // 测试12: 检查Promise支持
+            try {
+                Promise.resolve("test").then(() => {
+                    log("Promise支持", true, "工作正常");
+                });
+            } catch (e) {
+                log("Promise支持", false, e.message);
+            }
+
+            // 测试13: 检查ES6特性
+            try {
+                const arrowFunc = () => "test";
+                const template = `hello`;
+                const destructured = {a: 1, b: 2};
+                const {a, b} = destructured;
+
+                log("ES6箭头函数", true, "支持");
+                log("ES6模板字符串", true, "支持");
+                log("ES6解构", true, "支持");
+            } catch (e) {
+                log("ES6特性", false, e.message);
+            }
+
+            // 测试14: 检查事件监听器
+            try {
+                const testDiv = document.createElement('div');
+                let clicked = false;
+                testDiv.addEventListener('click', () => { clicked = true; });
+                testDiv.click();
+                log("事件监听器", clicked, clicked ? "工作正常" : "未触发");
+            } catch (e) {
+                log("事件监听器", false, e.message);
+            }
+
+            // 测试15: 检查文件API
+            try {
+                const hasFileAPI = typeof File !== 'undefined' &&
+                                   typeof FileReader !== 'undefined' &&
+                                   typeof Blob !== 'undefined';
+                log("文件API", hasFileAPI, hasFileAPI ? "支持" : "不支持");
+            } catch (e) {
+                log("文件API", false, e.message);
+            }
+
+            // 生成测试总结
+            setTimeout(function() {
+                const passed = tests.filter(t => t.passed).length;
+                const total = tests.length;
+                const resultDiv = document.getElementById('testResults');
+                resultDiv.innerHTML += `
+                    <div class="test-section">
+                        <h2>测试总结</h2>
+                        <p>总测试: ${total}</p>
+                        <p>通过: ${passed}</p>
+                        <p>失败: ${total - passed}</p>
+                        <p>通过率: ${(passed/total*100).toFixed(1)}%</p>
+                        <h3>错误 (${errors.length})</h3>
+                        ${errors.map(e => `<p><strong>${e.category}</strong>: ${e.message}</p>`).join('')}
+                    </div>
+                `;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
