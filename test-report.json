@@ -1,0 +1,484 @@
+{
+  "timestamp": "2026-02-01 12:24:35",
+  "total": 95,
+  "passed": 95,
+  "failed": 0,
+  "pass_rate": "100.0%",
+  "results": [
+    {
+      "test": "文件存在: index.html",
+      "status": "PASS",
+      "message": "大小: 6796 bytes"
+    },
+    {
+      "test": "文件存在: style.css",
+      "status": "PASS",
+      "message": "大小: 9576 bytes"
+    },
+    {
+      "test": "文件存在: script.js",
+      "status": "PASS",
+      "message": "大小: 17987 bytes"
+    },
+    {
+      "test": "文件存在: table-extractor.js",
+      "status": "PASS",
+      "message": "大小: 12339 bytes"
+    },
+    {
+      "test": "文件存在: simple-table-extractor.js",
+      "status": "PASS",
+      "message": "大小: 3470 bytes"
+    },
+    {
+      "test": "文件存在: debug.js",
+      "status": "PASS",
+      "message": "大小: 1188 bytes"
+    },
+    {
+      "test": "文件存在: README.md",
+      "status": "PASS",
+      "message": "大小: 5520 bytes"
+    },
+    {
+      "test": "文件存在: TESTING.md",
+      "status": "PASS",
+      "message": "大小: 4098 bytes"
+    },
+    {
+      "test": "文件存在: TROUBLESHOOTING.md",
+      "status": "PASS",
+      "message": "大小: 5168 bytes"
+    },
+    {
+      "test": "元素ID存在: #dropZone",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #fileInput",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #fileInfo",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #fileName",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #clearFile",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #pdfViewer",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #prevPage",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #nextPage",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #pageInfo",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #zoomLevel",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #startOCR",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #ocrLanguage",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #ocrProgress",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #ocrResult",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #convertToImages",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #imageQuality",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #qualityValue",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #imageProgress",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #imageGallery",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #extractTables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #exportExcel",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #tableProgress",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "元素ID存在: #tableResults",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "选项卡存在: preview",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "选项卡存在: ocr",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "选项卡存在: images",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "选项卡存在: tables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: PDF.js",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: Tesseract.js",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: SheetJS",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: 表格提取器",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: 简单表格提取器",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: 调试工具",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本引入: 主脚本",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "脚本加载顺序",
+      "status": "PASS",
+      "message": "debug.js在script.js之前"
+    },
+    {
+      "test": "CSS类存在: .container",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .drop-zone",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .tab-btn",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .tab-content",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .pdf-viewer",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .table-item",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .empty-cell",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .progress-bar",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "CSS类存在: .action-btn",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: initEventListeners",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: handleDragOver",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: handleDragLeave",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: handleDrop",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: handleFileSelect",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: loadPDF",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: clearFile",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: renderPage",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: extractTables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: renderTables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: exportToExcel",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: startOCR",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: convertToImages",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: extractTables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _preprocessTextItems",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _detectColumns",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _detectRows",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _clusterCoordinates",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _buildGrid",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _extractTableRegions",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "方法存在: _convertToTableStructure",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "默认配置存在",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "函数存在: extractSimpleTables",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "导出为全局函数",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "调试检查: 检查PDF.js加载",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "调试检查: 检查Tesseract.js加载",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "调试检查: 检查XLSX加载",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "调试检查: 检查表格提取器加载",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "调试信息头部",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档存在: README.md",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档README.md包含: 使用方法",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档README.md包含: 功能特性",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档README.md包含: 技术栈",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档存在: TESTING.md",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档TESTING.md包含: 测试步骤",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档TESTING.md包含: 测试检查清单",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档存在: TROUBLESHOOTING.md",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档TROUBLESHOOTING.md包含: 常见问题",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "文档TROUBLESHOOTING.md包含: 调试步骤",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "Git仓库已初始化",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": "已有Git提交",
+      "status": "PASS",
+      "message": ""
+    },
+    {
+      "test": ".gitignore存在",
+      "status": "PASS",
+      "message": "建议添加"
+    }
+  ]
+}
